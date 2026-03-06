@@ -1,0 +1,113 @@
+/* src/App/Main/HomePage/Components/footer.css */
+
+.lab-footer {
+  background-color: #0b0e14; /* Deep Obsidian */
+  color: #ffffff;
+  padding: 80px 5% 40px;
+  border-top: 1px solid #161b22; /* Lab Gray border */
+}
+
+.footer-main {
+  max-width: 1400px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 40px;
+}
+
+.footer-col {
+  flex: 1;
+  min-width: 200px;
+}
+
+.footer-logo {
+  font-size: 1.5rem;
+  letter-spacing: 2px;
+  margin-bottom: 15px;
+}
+
+.cyan-text {
+  color: #00f5ff;
+}
+
+.footer-bio {
+  color: #a0a0a0;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  margin-bottom: 20px;
+}
+
+.col-title {
+  color: #00f5ff;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  letter-spacing: 2px;
+  margin-bottom: 25px;
+}
+
+.footer-col ul {
+  list-style: none;
+  padding: 0;
+}
+
+.footer-col ul li {
+  margin-bottom: 12px;
+}
+
+.footer-col ul li a {
+  color: #a0a0a0;
+  text-decoration: none;
+  font-size: 0.9rem;
+  transition: color 0.3s;
+}
+
+.footer-col ul li a:hover {
+  color: #00f5ff;
+}
+
+/* Newsletter Input Box */
+.subscribe-box {
+  display: flex;
+  border-bottom: 1px solid #161b22;
+  padding-bottom: 5px;
+}
+
+.footer-input {
+  background: transparent;
+  border: none;
+  color: #ffffff;
+  padding: 10px 0;
+  flex: 1;
+  outline: none;
+}
+
+.footer-submit-btn {
+  background: transparent;
+  border: none;
+  color: #00f5ff;
+  font-size: 1.2rem;
+  cursor: pointer;
+}
+
+.footer-bottom {
+  margin-top: 60px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  text-align: center;
+  font-size: 0.75rem;
+  color: #555555;
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 768px) {
+  .footer-main {
+    flex-direction: column;
+    text-align: center;
+  }
+  
+  .subscribe-box {
+    justify-content: center;
+    max-width: 300px;
+    margin: 0 auto;
+  }
+}

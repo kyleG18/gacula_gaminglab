@@ -1,0 +1,163 @@
+/* src/Components/ui/card.css */
+
+.ui-card {
+  background-color: #161b22; /* Lab Gray */
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  /* Refined transition for a "snappier" tech feel */
+  transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), 
+              border-color 0.3s ease, 
+              box-shadow 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+}
+
+.ui-card:hover {
+  border-color: #00f5ff; /* Neon Cyan */
+  transform: translateY(-10px) scale(1.02);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), 0 0 20px rgba(0, 245, 255, 0.15);
+}
+
+.card-image-area {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  background-color: #0b0e14; /* Deep Obsidian */
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Quantum Pulse Scanning Effect on Hover */
+.ui-card:hover .card-image-area::after {
+  content: '';
+  position: absolute;
+  top: -100%;
+  left: -100%;
+  width: 300%;
+  height: 300%;
+  background: linear-gradient(
+    45deg, 
+    transparent 45%, 
+    rgba(0, 245, 255, 0.1) 50%, 
+    transparent 55%
+  );
+  animation: scan 2s infinite;
+  pointer-events: none;
+}
+
+/* Mimics the wireframe X visual */
+.image-x-diag {
+  position: absolute;
+  width: 140%;
+  height: 100%;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  transform: rotate(45deg);
+  z-index: 1;
+}
+
+.card-badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background-color: #00f5ff;
+  color: #0b0e14;
+  font-size: 0.65rem;
+  font-weight: 800;
+  padding: 2px 8px;
+  text-transform: uppercase;
+  z-index: 2;
+  letter-spacing: 1px;
+}
+
+.card-info {
+  padding: 20px;
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background-color: #161b22;
+  z-index: 2;
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.card-title {
+  font-size: 1rem;
+  color: #ffffff;
+  margin: 0;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+.card-wishlist {
+  color: #a0a0a0;
+  cursor: pointer;
+  transition: color 0.2s, transform 0.2s;
+  font-size: 1.2rem;
+}
+
+.card-wishlist:hover {
+  color: #00f5ff;
+  transform: scale(1.2);
+}
+
+.card-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.card-rating {
+  color: #00f5ff;
+  font-size: 0.8rem;
+  letter-spacing: 2px;
+  text-shadow: 0 0 5px rgba(0, 245, 255, 0.3);
+}
+
+.card-price {
+  color: #ffffff;
+  font-weight: 700;
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.card-action {
+  margin-top: auto;
+  padding-top: 10px;
+}
+
+/* Animation for the scanning light */
+@keyframes scan {
+  0% { transform: translate(-30%, -30%); }
+  100% { transform: translate(30%, 30%); }
+}
+
+/* Touch Device adjustments for mobile responsiveness */
+@media (max-width: 768px) {
+  .ui-card:hover {
+    transform: translateY(-5px); /* Less dramatic for touch */
+  }
+}
+/* Add to src/Components/ui/card.css */
+.product-image {
+  width: 80%; /* Leaves space for the 'Quantum' feel */
+  height: 80%;
+  object-fit: contain;
+  z-index: 2;
+  transition: transform 0.5s ease;
+  /* Subtle glow filter to make the peripheral 'pop' */
+  filter: drop-shadow(0 0 10px rgba(0, 245, 255, 0.1));
+}
+
+.ui-card:hover .product-image {
+  transform: scale(1.1) rotate(-3deg);
+  filter: drop-shadow(0 0 20px rgba(0, 245, 255, 0.3));
+}

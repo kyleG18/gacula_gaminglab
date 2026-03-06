@@ -1,0 +1,218 @@
+/* --- Hero Container --- */
+.hero-wrapper {
+  position: relative;
+  min-height: 90vh;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  background: 
+    linear-gradient(rgba(11, 14, 20, 0.7), rgba(11, 14, 20, 0.7)), 
+    url('https://media2.giphy.com/media/oNXO7sbPQivmrBgPKq/200.webp');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+}
+
+/* --- Content Layers --- */
+.hero-inner {
+  position: relative;
+  z-index: 5;
+  max-width: 1300px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  gap: 60px;
+  padding: 0 5%;
+}
+
+.hero-content {
+  flex: 1;
+  max-width: 650px;
+}
+
+/* --- HIGH-VISIBILITY PULSE BADGE --- */
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 15px;
+  color: #00f5ff;
+  font-size: 0.85rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 4px;
+  margin-bottom: 25px;
+}
+
+.badge-dot {
+  width: 12px;
+  height: 12px;
+  background-color: #00f5ff;
+  border-radius: 50%;
+  position: relative;
+  /* Massive Glow Bloom */
+  box-shadow: 
+    0 0 10px #00f5ff, 
+    0 0 30px #00f5ff, 
+    0 0 60px rgba(0, 245, 255, 0.8);
+  animation: core-flash 1.5s infinite;
+}
+
+/* Shockwave Ring 1 */
+.badge-dot::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 100%;
+  height: 100%;
+  border: 2px solid #00f5ff;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  animation: shockwave 1.5s infinite ease-out;
+}
+
+/* Shockwave Ring 2 (Delayed) */
+.badge-dot::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 100%;
+  height: 100%;
+  border: 1px solid #00f5ff;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  animation: shockwave 1.5s infinite ease-out 0.4s; /* Added Delay */
+}
+
+.hero-headline {
+  font-size: clamp(3rem, 6vw, 4.5rem);
+  color: #ffffff;
+  line-height: 0.95;
+  margin-bottom: 30px;
+  font-weight: 900;
+  text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.5);
+}
+
+.text-cyan {
+  color: #00f5ff;
+}
+
+.hero-description {
+  color: #e0e0e0;
+  font-size: 1.1rem;
+  line-height: 1.7;
+  margin-bottom: 40px;
+  max-width: 500px;
+}
+
+/* --- Visual Frame --- */
+.hero-visual {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.visual-frame {
+  position: relative;
+  width: 100%;
+  max-width: 480px;
+  aspect-ratio: 1/1;
+  background: rgba(22, 27, 34, 0.6);
+  border: 1px solid rgba(0, 245, 255, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(4px);
+}
+
+.hero-product-photo {
+  width: 80%;
+  height: auto;
+  z-index: 10;
+  filter: drop-shadow(0 0 30px rgba(0, 0, 0, 0.8));
+  transition: transform 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.visual-frame:hover .hero-product-photo {
+  transform: scale(1.08) translateY(-15px);
+}
+
+.visual-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: #00f5ff;
+  box-shadow: 0 0 15px #00f5ff;
+  z-index: 11;
+  opacity: 0.5;
+  animation: scan 4s linear infinite;
+}
+
+.frame-corner {
+  position: absolute;
+  width: 15px;
+  height: 15px;
+  border: 2px solid #00f5ff;
+  z-index: 12;
+}
+
+.top-left { top: -2px; left: -2px; border-right: none; border-bottom: none; }
+.bottom-right { bottom: -2px; right: -2px; border-left: none; border-top: none; }
+
+/* --- ANIMATIONS --- */
+
+/* Core heartbeat scaling and color shift */
+@keyframes core-flash {
+  0%, 100% { 
+    transform: scale(1);
+    filter: brightness(1);
+    box-shadow: 0 0 10px #00f5ff, 0 0 30px #00f5ff, 0 0 50px rgba(0, 245, 255, 0.6);
+  }
+  50% { 
+    transform: scale(1.4); /* Violent growth */
+    filter: brightness(1.8); /* Core turns almost white */
+    box-shadow: 0 0 20px #00f5ff, 0 0 60px #00f5ff, 0 0 120px rgba(0, 245, 255, 1);
+  }
+}
+
+/* Aggressive radar expansion */
+@keyframes shockwave {
+  0% {
+    width: 100%;
+    height: 100%;
+    opacity: 1;
+    border-width: 4px;
+  }
+  100% {
+    width: 500%; /* Massive area coverage */
+    height: 500%;
+    opacity: 0;
+    border-width: 1px;
+  }
+}
+
+@keyframes scan {
+  0% { top: 0%; }
+  100% { top: 100%; }
+}
+
+/* --- Responsive --- */
+@media (max-width: 992px) {
+  .hero-inner {
+    flex-direction: column;
+    text-align: center;
+    padding: 60px 0;
+  }
+  .hero-description {
+    margin: 0 auto 40px;
+  }
+  .hero-wrapper {
+    background-attachment: scroll;
+  }
+}

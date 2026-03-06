@@ -1,0 +1,63 @@
+/* src/Components/ui/sidebar.css */
+.sidebar-drawer {
+  position: fixed;
+  top: 0;
+  right: -450px; /* Hidden state */
+  width: 450px;
+  max-width: 100vw;
+  height: 100vh;
+  background-color: #161b22; /* Lab Gray */
+  border-left: 2px solid #00f5ff; /* Neon Cyan Accent */
+  z-index: 2000;
+  transition: right 0.4s cubic-bezier(0.77, 0, 0.175, 1);
+  padding: 40px;
+  box-shadow: -10px 0 30px rgba(0, 0, 0, 0.5);
+}
+
+.sidebar-drawer.active {
+  right: 0; /* Slide in */
+}
+
+.sidebar-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(11, 14, 20, 0.85); /* Deep Obsidian with opacity */
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+  z-index: 1999;
+}
+
+.sidebar-overlay.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.sidebar-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid rgba(0, 245, 255, 0.1);
+  padding-bottom: 20px;
+  margin-bottom: 30px;
+}
+
+.sidebar-title {
+  color: #00f5ff;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin: 0;
+}
+
+.close-btn {
+  background: none;
+  border: none;
+  color: #ffffff;
+  font-size: 2rem;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.close-btn:hover {
+  color: #00f5ff;
+}
